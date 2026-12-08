@@ -1,0 +1,460 @@
+
+.edit-guide-page {
+    min-height: 100vh;
+    width: 100%;
+    padding: 24px 16px 48px;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: inherit;
+}
+
+.edit-guide-container {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.edit-guide-header {
+    margin-bottom: 28px;
+}
+
+.edit-guide-header h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    line-height: 1.3;
+}
+
+.edit-guide-header p {
+    margin: 0;
+    color: #52666B;
+    line-height: 1.6;
+}
+
+.add-step-card {
+    padding: 24px;
+    margin-bottom: 24px;
+    background: var(--color-white);
+    border: 1px solid #E8E4DD;
+    border-radius: 18px;
+    box-shadow: 0 4px 16px rgba(24, 58, 67, 0.06);
+}
+
+.add-step-card h2,
+.steps-section h2 {
+    margin: 0 0 20px;
+    font-size: 21px;
+}
+
+.add-step-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.add-step-form label {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.add-step-form input,
+.add-step-form textarea {
+    width: 100%;
+    padding: 13px 14px;
+    margin-bottom: 8px;
+    border: 1px solid #C9D5D5;
+    border-radius: 10px;
+    background: var(--color-white);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 16px;
+}
+
+.add-step-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.add-step-form input:focus,
+.add-step-form textarea:focus {
+    outline: 3px solid rgba(8, 127, 140, 0.2);
+    border-color: var(--color-primary);
+}
+
+.add-step-button {
+    padding: 14px 20px;
+    border: none;
+    font-size: 16px;
+}
+.steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.step-card {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 20px;
+    background: var(--color-white);
+    border: 1px solid #E8E4DD;
+    border-radius: 16px;
+}
+
+.step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #E0F3F3;
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.step-content {
+    min-width: 0;
+    flex: 1;
+}
+
+.step-content h3 {
+    margin: 2px 0 8px;
+    font-size: 18px;
+}
+
+.step-content p {
+    margin: 0;
+    line-height: 1.6;
+    color: #52666B;
+    overflow-wrap: anywhere;
+}
+
+.empty-steps {
+    padding: 28px 20px;
+    border: 2px dashed #C9D5D5;
+    border-radius: 16px;
+    text-align: center;
+    color: #52666B;
+}
+
+.step-error {
+    color: #B42318;
+    font-weight: 600;
+}
+
+@media (min-width: 640px) {
+    .edit-guide-page {
+        padding: 40px 24px 64px;
+    }
+
+    .edit-guide-header h1 {
+        font-size: 34px;
+    }
+}
+
+.edit-guide-brand {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    direction: rtl;
+}
+
+.edit-guide-brand img {
+    display: block;
+    width: 120px;
+    max-width: 45%;
+    height: auto;
+}
+
+.edit-guide-back {
+    padding: 10px 12px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--color-primary);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.edit-guide-back:hover {
+    background: #E0F3F3;
+}
+
+.edit-guide-back:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.step-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.step-edit-form label {
+    font-weight: 600;
+}
+
+.step-edit-form input,
+.step-edit-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #C9D5D5;
+    border-radius: 10px;
+    background: var(--color-white);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 16px;
+}
+
+.step-edit-form input:focus-visible,
+.step-edit-form textarea:focus-visible {
+    outline: 3px solid rgba(8, 127, 140, 0.25);
+    border-color: var(--color-primary);
+}
+
+.step-edit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.step-edit-actions button,
+.step-edit-button {
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid var(--color-primary);
+    border-radius: 10px;
+    background: var(--color-white);
+    color: var(--color-primary);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.step-edit-actions button[type="submit"] {
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+
+.step-edit-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.step-edit-button {
+    margin-top: 14px;
+}
+
+.step-order-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.step-order-actions button {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-primary);
+    border-radius: 10px;
+    background: var(--color-white);
+    color: var(--color-primary);
+    font: inherit;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.step-order-actions button:hover:not(:disabled) {
+    background: #E0F3F3;
+}
+
+.step-order-actions button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    .step-card {
+        flex-wrap: wrap;
+    }
+
+    .step-order-actions {
+        flex-direction: row;
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+.step-delete-button {
+    margin-inline-start: 10px;
+    padding: 10px 16px;
+    min-height: 44px;
+    border: 1px solid var(--color-accent);
+    border-radius: 10px;
+    background-color: var(--color-white);
+    color: #B53B28;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.step-delete-button:hover {
+    background-color: #FFF0EB;
+}
+
+.step-delete-button:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* Guide details editing form */
+.guide-details-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    background-color: var(--color-white);
+    border: 1px solid #DCE8E7;
+    border-radius: 16px;
+}
+
+.guide-details-form label {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.guide-details-form input,
+.guide-details-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #B8CCCA;
+    border-radius: 10px;
+    background-color: var(--color-white);
+    color: var(--color-text);
+    font: inherit;
+    direction: rtl;
+}
+
+.guide-details-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.guide-details-form input:focus,
+.guide-details-form textarea:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.guide-details-form button {
+    min-height: 44px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.guide-details-form button[type="submit"] {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border: none;
+}
+
+.guide-details-form button[type="button"] {
+    background-color: var(--color-white);
+    color: var(--color-text);
+    border: 1px solid #B8CCCA;
+}
+
+.guide-details-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    .guide-details-form {
+        padding: 16px;
+    }
+}
+
+.delete-guide-button {
+    display: block;
+    margin: 32px auto 16px;
+    padding: 10px 14px;
+    min-height: 44px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #B53B28;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.delete-guide-button:hover {
+    background: #FFF0EB;
+}
+
+.delete-guide-button:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.edit-guide-details-button,
+.edit-guide-preview-button {
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.edit-guide-details-button {
+    background-color: var(--color-white);
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    margin-inline-end: 8px;
+}
+
+.edit-guide-preview-button {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border: 1px solid var(--color-primary);
+}
+
+.edit-guide-details-button:hover {
+    background-color: #E0F3F3;
+}
+
+.edit-guide-preview-button:hover {
+    background-color: #066A75;
+}
+
+.edit-guide-details-button:focus-visible,
+.edit-guide-preview-button:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+    .edit-guide-details-button,
+    .edit-guide-preview-button {
+        font-size: 13px;
+        padding: 10px 12px;
+    }
+}

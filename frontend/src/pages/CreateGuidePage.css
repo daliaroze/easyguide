@@ -1,0 +1,98 @@
+
+.create-guide-page {
+    min-height: 100vh;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    padding: 32px 20px;
+}
+
+.create-guide-page header {
+    margin-bottom: 32px;
+}
+
+.create-guide-page h1 {
+    font-size: 28px;
+    margin: 0 0 12px;
+}
+
+.create-guide-page header p {
+    font-size: 16px;
+    color: #526B70;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.create-guide-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.create-guide-form label {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.create-guide-form input,
+.create-guide-form textarea {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #D7E1E2;
+    border-radius: 14px;
+    background-color: var(--color-white);
+    color: var(--color-text);
+    font: inherit;
+}
+
+.create-guide-form textarea {
+    resize: vertical;
+}
+
+.create-guide-form input:focus,
+.create-guide-form textarea:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.create-guide-form button {
+    margin-top: 16px;
+    padding: 18px;
+    border: none;
+    border-radius: 16px;
+    font-size: 18px;
+}
+
+.create-guide-brand {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 12px;
+}
+
+.create-guide-brand img {
+    display: block;
+    width: 160px;
+    max-width: 100%;
+    height: auto;
+}
+
+.back-to-dashboard {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 8px 0;
+    border: none;
+    background: transparent;
+    color: var(--color-primary);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.back-to-dashboard:hover {
+    text-decoration: underline;
+}
+
+.back-to-dashboard:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 4px;
+}
