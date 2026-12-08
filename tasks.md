@@ -2,52 +2,207 @@
 
 ## Phase 1 — Project Setup
 
-- [X] Create GitHub repository
-- [X] Create project folder structure
-- [X] Create Spring Boot backend
-- [X] Connect backend to PostgreSQL
-- [X] Verify backend runs locally
-- [X] Create React frontend
-- [X] Verify frontend runs locally
-- [X] Add initial README
+- [x] Create GitHub repository
+- [x] Create project folder structure
+- [x] Create Spring Boot backend
+- [x] Connect backend to PostgreSQL
+- [x] Verify backend runs locally
+- [x] Create React frontend
+- [x] Verify frontend runs locally
+- [x] Add initial README
 
 ## Phase 2 — Guides Backend
 
-- [ ] Create Guide model/entity
-- [ ] Create Guide repository
-- [ ] Create Guide service
-- [ ] Create Guide controller
-- [ ] Implement create Guide
-- [ ] Implement get Guide
-- [ ] Implement update Guide
-- [ ] Implement delete Guide
-- [ ] Add unit tests
+- [x] Create Guide model/entity
+- [x] Create Guide repository
+- [x] Create Guide service
+- [x] Create Guide controller
+- [x] Implement create Guide
+- [x] Implement get Guide
+- [x] Implement update Guide
+- [x] Implement delete Guide
+- [x] Add unit tests
 
 ## Phase 3 — Steps
 
-- [ ] Create Step entity
-- [ ] Connect Step to Guide
-- [ ] Add Step creation
-- [ ] Edit and delete Steps
-- [ ] Support Step ordering
-- [ ] Add tests
+- [x] Finalize Step API specification
+- [x] Finalize Step database constraints and deletion strategy
+- [x] Create database migration for Steps
+- [x] Create Step entity
+- [x] Connect Step to Guide
+- [x] Create Step repository
+- [x] Create Step service
+- [x] Implement Step creation (append to end)
+- [x] Implement listing Steps in order
+- [x] Implement Step editing
+- [x] Implement Step deletion and position updates
+- [x] Implement Step reordering
+- [x] Enforce Guide ownership for Step operations
+- [x] Create Step controller and DTOs
+- [x] Add unit tests for Step business logic
+- [x] Test Step API endpoints
+- [ ] Test Step ownership with a second user
+- [ ] Test additional Step API edge cases
 
 ## Phase 4 — Frontend Basics
 
-- [ ] Create mobile-first layout
-- [ ] Create Guide creation screen
-- [ ] Create Guide editing screen
-- [ ] Create Step editor
-- [ ] Connect React to Guide API
-- [ ] Create one-step-at-a-time Guide reader
+- [x] Define mobile-first UI layout and navigation
+  - [x] Define initial mobile-first layout
+  - [x] Build bottom navigation UI
+  - [x] Implement working navigation between existing Phase 4 screens
+
+- [x] Create shared frontend styles (typography, colors, buttons, spacing, RTL)
+  - [x] Define initial global typography, colors, and RTL support
+  - [x] Separate Welcome and Dashboard styles
+  - [x] Define shared CSS color variables
+  - [x] Create reusable primary and secondary button styles
+
+- [x] Create Welcome screen UI
+  - [x] Build WelcomePage component
+  - [x] Add illustration and responsive styling
+  - [x] Test Welcome screen on mobile-sized viewports
+
+- [x] Create Manager Dashboard layout
+  - [x] Build greeting and primary create-guide button
+  - [x] Build statistics cards
+  - [x] Build My Guides section
+  - [x] Build Library and Managed Profiles shortcut cards
+  - [x] Build bottom navigation component
+  - [x] Add header branding/logo
+  - [x] Refine spacing and responsive layout
+
+- [x] Create basic Guide list (before Libraries and Folders)
+  - [x] Display Guides returned by the backend
+  - [x] Handle loading, error, and empty states
+  - [x] Display real Guide count in Dashboard
+
+- [x] Create Guide creation screen
+- [x] Create Guide editing screen
+  - [x] Display Guide details
+  - [x] Add, edit, reorder, and delete Steps
+  - [x] Edit Guide title and description
+
+- [x] Create Step editor
+
+- [x] Connect React to Guide API
+  - [x] Configure Vite development proxy
+  - [x] Implement GET /api/guides API client
+  - [x] Connect Dashboard to Guide list API
+  - [x] Connect Guide creation
+  - [x] Connect Guide editing
+  - [x] Connect Guide deletion
+
+- [x] Connect React to Step API
+  - [x] Fetch Guide Steps
+  - [x] Create Step
+  - [x] Update Step
+  - [x] Reorder Steps
+  - [x] Delete Step with confirmation
+  - [x] Test persistence after page refresh
+  - [x] Test deleting the last Step
+
+- [x] Create one-step-at-a-time Guide reader
+- [x] Test basic frontend flows on a mobile-sized screen
+
+**Phase 4 scope:** Build the manager-facing interface using the existing development-only backend identity.
+
+Authentication, Libraries, Folders, and Managed Profiles will be connected in their respective later phases.
+
+The Welcome screen UI is implemented. Authentication-aware entry navigation will be completed in Phase 5.
+
+Dashboard shortcuts and bottom navigation are currently visual placeholders until their destinations are implemented.
+
+Phase 4 completed. Navigation between implemented screens is functional.
+
+Library and Managed Profile navigation will be completed in later phases.
+
+Shared CSS design tokens and button styles are implemented.
 
 ## Phase 5 — Users & Authentication
 
+### 5.1 Authentication Planning
+
+- [x] Define authentication mechanism and API contract
+- [x] Document password validation and email normalization rules
+- [x] Document Session, Cookie, and CSRF requirements
+- [x] Define Welcome, Login, Registration, and Dashboard navigation behavior
+
+### 5.2 Backend Security Configuration
+
+- [ ] Add and configure Spring Security
+- [ ] Configure BCrypt password hashing
+- [ ] Implement password validation
+- [ ] Implement email normalization
+- [ ] Configure HTTP Sessions and 60-minute inactivity timeout
+- [ ] Configure Session Cookie security
+- [ ] Configure Session ID rotation after login
+- [ ] Configure CSRF protection
+- [ ] Implement GET /api/auth/csrf
+- [ ] Configure JSON API authentication and authorization errors
+
+### 5.3 Backend Authentication API
+
 - [ ] Implement registration
 - [ ] Implement login
-- [ ] Protect authenticated endpoints
-- [ ] Add Guide ownership checks
-- [ ] Add authorization tests
+- [ ] Implement GET /api/auth/me
+- [ ] Implement logout
+- [ ] Ensure registration does not automatically authenticate the manager
+- [ ] Ensure logout invalidates the authenticated Session
+- [ ] Ensure authentication responses never expose password hashes
+
+### 5.4 Backend Authorization
+
+- [ ] Protect private Guide endpoints
+- [ ] Protect private Step endpoints
+- [ ] Replace development-only user identity with authenticated identity
+- [ ] Verify Guide ownership using authenticated manager identity
+- [ ] Verify Step ownership through the parent Guide
+- [ ] Return 404 for missing or inaccessible Guides and Steps
+- [ ] Keep public viewer access separate from manager authentication
+
+### 5.5 Frontend Authentication
+
+- [ ] Implement frontend authentication API client
+- [ ] Implement CSRF token retrieval and in-memory handling
+- [ ] Create Login screen
+- [ ] Create Registration screen
+- [ ] Implement frontend authentication state
+- [ ] Connect Welcome screen to Login and Registration
+- [ ] Show Welcome for unauthenticated visitors entering the main route
+- [ ] Redirect authenticated managers directly to Manager Dashboard
+- [ ] Redirect to Login after successful registration
+- [ ] Redirect to Dashboard after successful login
+- [ ] Implement frontend logout
+- [ ] Protect private manager routes
+- [ ] Redirect unauthenticated protected-route access to Login
+- [ ] Handle Session expiration
+- [ ] Distinguish network/server errors from unauthenticated Sessions
+- [ ] Ensure public viewer routes bypass manager authentication navigation
+
+### 5.6 Authentication and Authorization Testing
+
+- [ ] Add registration validation tests
+- [ ] Test duplicate email handling after normalization
+- [ ] Test password length and UTF-8 byte limit
+- [ ] Test successful and failed login
+- [ ] Test Session creation and Session ID rotation
+- [ ] Test Session expiration and logout invalidation
+- [ ] Test missing and invalid CSRF tokens
+- [ ] Test CSRF token refresh after login and logout
+- [ ] Test unauthenticated access to private APIs
+- [ ] Test Guide ownership with two authenticated managers
+- [ ] Test Step ownership with two authenticated managers
+- [ ] Test frontend registration, login, and logout flows
+- [ ] Test Welcome and Dashboard entry navigation
+- [ ] Test protected frontend routes
+- [ ] Test Session expiration handling in the frontend
+- [ ] Test basic authentication flows on mobile-sized screens
+
+**Phase 5 scope:** Replace the development-only identity mechanism with real manager authentication using Spring Security, HTTP Sessions, Cookies, and CSRF protection.
+
+The Welcome screen is a permanent public entry screen for unauthenticated visitors, not a one-time onboarding screen.
+
+Public Guide readers and Managed Profile viewers do not require manager authentication.
 
 ## Phase 6 — Libraries & Folders
 
@@ -59,11 +214,18 @@
 
 ## Phase 7 — Managed Profiles
 
+- [ ] Define Managed Profile data model and API
 - [ ] Create Managed Profile
-- [ ] Create its Library
-- [ ] Display Managed Profiles
-- [ ] Manage their Guides and Folders
-- [ ] Finalize direct-access mechanism
+- [ ] Create a separate Library for each Managed Profile
+- [ ] Display Managed Profiles in the Manager Dashboard
+- [ ] Manage Guides and Folders for each Managed Profile
+- [ ] Implement secure, unique access links for Managed Profiles
+- [ ] Implement read-only access through personal links without login
+- [ ] Allow managers to revoke and regenerate access links
+- [ ] Build a simplified Managed Profile Library screen
+- [ ] Ensure Managed Profile viewers cannot edit content
+- [ ] Test Managed Profile ownership and access permissions
+- [ ] Test revoked and invalid access links
 
 ## Phase 8 — Images
 
