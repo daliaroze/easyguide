@@ -9,3 +9,9 @@
 # React dependencies and build files
 node_modules/
 dist/
+# Local archives, backups and helper files
+*.zip
+auth-backup-*/
+*-context.txt
+setup-auth.ps1
+/img*.png
