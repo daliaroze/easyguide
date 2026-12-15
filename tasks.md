@@ -41,7 +41,7 @@
 - [x] Create Step controller and DTOs
 - [x] Add unit tests for Step business logic
 - [x] Test Step API endpoints
-- [ ] Test Step ownership with a second user
+- [x] Test Step ownership with a second user
 - [ ] Test additional Step API edge cases
 
 ## Phase 4 — Frontend Basics
@@ -129,35 +129,35 @@ Shared CSS design tokens and button styles are implemented.
 
 ### 5.2 Backend Security Configuration
 
-- [ ] Add and configure Spring Security
-- [ ] Configure BCrypt password hashing
-- [ ] Implement password validation
-- [ ] Implement email normalization
-- [ ] Configure HTTP Sessions and 60-minute inactivity timeout
-- [ ] Configure Session Cookie security
-- [ ] Configure Session ID rotation after login
-- [ ] Configure CSRF protection
-- [ ] Implement GET /api/auth/csrf
-- [ ] Configure JSON API authentication and authorization errors
+- [x] Add and configure Spring Security
+- [x] Configure BCrypt password hashing
+- [x] Implement password validation
+- [x] Implement email normalization
+- [x] Configure HTTP Sessions and 60-minute inactivity timeout
+- [x] Configure Session Cookie security
+- [x] Configure Session ID rotation after login
+- [x] Configure CSRF protection
+- [x] Implement GET /api/auth/csrf
+- [x] Configure JSON API authentication and authorization errors
 
 ### 5.3 Backend Authentication API
 
-- [ ] Implement registration
-- [ ] Implement login
-- [ ] Implement GET /api/auth/me
-- [ ] Implement logout
-- [ ] Ensure registration does not automatically authenticate the manager
-- [ ] Ensure logout invalidates the authenticated Session
-- [ ] Ensure authentication responses never expose password hashes
+- [x] Implement registration
+- [x] Implement login
+- [x] Implement GET /api/auth/me
+- [x] Implement logout
+- [x] Ensure registration does not automatically authenticate the manager
+- [x] Ensure logout invalidates the authenticated Session
+- [x] Ensure authentication responses never expose password hashes
 
 ### 5.4 Backend Authorization
 
-- [ ] Protect private Guide endpoints
-- [ ] Protect private Step endpoints
-- [ ] Replace development-only user identity with authenticated identity
-- [ ] Verify Guide ownership using authenticated manager identity
-- [ ] Verify Step ownership through the parent Guide
-- [ ] Return 404 for missing or inaccessible Guides and Steps
+- [x] Protect private Guide endpoints
+- [x] Protect private Step endpoints
+- [x] Replace development-only user identity with authenticated identity
+- [x] Verify Guide ownership using authenticated manager identity
+- [x] Verify Step ownership through the parent Guide
+- [x] Return 404 for missing or inaccessible Guides and Steps
 - [ ] Keep public viewer access separate from manager authentication
 
 ### 5.5 Frontend Authentication
@@ -181,22 +181,28 @@ Shared CSS design tokens and button styles are implemented.
 
 ### 5.6 Authentication and Authorization Testing
 
-- [ ] Add registration validation tests
-- [ ] Test duplicate email handling after normalization
-- [ ] Test password length and UTF-8 byte limit
-- [ ] Test successful and failed login
-- [ ] Test Session creation and Session ID rotation
-- [ ] Test Session expiration and logout invalidation
-- [ ] Test missing and invalid CSRF tokens
-- [ ] Test CSRF token refresh after login and logout
-- [ ] Test unauthenticated access to private APIs
-- [ ] Test Guide ownership with two authenticated managers
-- [ ] Test Step ownership with two authenticated managers
+- [x] Add registration validation tests
+- [x] Test duplicate email handling after normalization
+- [x] Test password length and UTF-8 byte limit
+- [x] Test successful and failed login
+- [x] Test Session creation and Session ID rotation
+- [x] Test logout invalidation
+- [x] Verify the 60-minute Session timeout configuration
+- [ ] Test Session expiration end-to-end (frontend handling, see below)
+- [x] Test missing and invalid CSRF tokens
+- [x] Test CSRF token refresh after login and logout
+- [x] Test unauthenticated access to private APIs
+- [x] Test Guide ownership with two authenticated managers
+- [x] Test Step ownership with two authenticated managers
 - [ ] Test frontend registration, login, and logout flows
 - [ ] Test Welcome and Dashboard entry navigation
 - [ ] Test protected frontend routes
 - [ ] Test Session expiration handling in the frontend
 - [ ] Test basic authentication flows on mobile-sized screens
+
+**Backend security testing status:** 76 backend tests pass (20 existing + 56 new): `AuthServiceTest`, `AuthIntegrationTest`, `AuthorizationIntegrationTest` and `SessionCookieHttpIntegrationTest`. Integration tests run against the dedicated `easyguide_test` database using the `test` profile.
+
+"Keep public viewer access separate from manager authentication" remains open until public viewer endpoints exist (Phases 7 and 9).
 
 **Phase 5 scope:** Replace the development-only identity mechanism with real manager authentication using Spring Security, HTTP Sessions, Cookies, and CSRF protection.
 

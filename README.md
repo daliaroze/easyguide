@@ -73,10 +73,26 @@ Open the local address displayed by Vite, usually `http://localhost:5173`.
 
 ## Development Status
 
-EasyGuide is currently under active development. The initial backend, database connection, and React development environment have been set up.
+EasyGuide is under active development.
 
-The next phase focuses on implementing the Guides backend.
+- Guides and Steps backend: implemented and tested.
+- Frontend: Dashboard, guide creation and editing, and a one-step-at-a-time reader are implemented.
+- Authentication (Phase 5): session-based authentication with CSRF protection and BCrypt is implemented in the backend and covered by integration tests. Frontend authentication is the next step.
+
+## Running Tests
+
+Backend integration tests use a dedicated database, `easyguide_test`, through the `test` Spring profile. Create it once:
+
+```sql
+CREATE DATABASE easyguide_test OWNER easyguide_app;
+```
+
+Then, from the `backend` directory, with `DB_PASSWORD` set:
+
+```powershell
+.\mvnw.cmd test
+```
 
 ## Roadmap
 
-See [tasks.md](tasks.md) for the development phases and task checklist.
+See [tasks.md](tasks.md) for the development phases and task checklist.

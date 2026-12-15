@@ -8,7 +8,7 @@ The API uses JSON for request and response bodies.
 
 **Base path:** `/api`
 
-**Status:** Guide API and Step API implemented and tested in development (Phases 2–3). Authentication API specified for Phase 5 but not yet implemented. Additional APIs are planned for later phases.
+**Status:** Guide API and Step API implemented and tested (Phases 2–3). Authentication API implemented and covered by backend integration tests (Phase 5). Frontend authentication integration is pending. Additional APIs are planned for later phases.
 
 ---
 
@@ -386,13 +386,13 @@ Step endpoints use the existing standard JSON error format:
 - Reordering changes positions but not Step content or Guide ownership.
 - Step position updates must be handled transactionally.
 - Step database constraints and deletion strategy were finalized before implementation.
-- Additional edge-case and ownership tests remain pending, as tracked in `tasks.md`.
+- Cross-user ownership is verified by `AuthorizationIntegrationTest` with two authenticated managers. Additional Step API edge-case tests remain pending, as tracked in `tasks.md`.
 
 ---
 
 ## 7. Authentication API — Phase 5
 
-**Status:** Planned — not yet implemented.
+**Status:** Implemented in the backend and verified by integration tests (`AuthIntegrationTest`, `AuthorizationIntegrationTest`, `SessionCookieHttpIntegrationTest`). Frontend integration is pending (tasks.md 5.5).
 
 **Authentication mechanism:** Spring Security with server-side HTTP Sessions and browser Cookies, as defined in Decisions 011–014.
 
