@@ -263,6 +263,16 @@ class AuthIntegrationTest {
     }
 
     @Test
+    void logout_withoutAuthentication_returns204() throws Exception {
+        // A visitor whose Session already expired still clicks "logout".
+        // Logout must succeed, so the frontend never shows an error here.
+        mockMvc.perform(post("/api/auth/logout")
+                        .session(session)
+                        .header(CSRF_HEADER, auth.csrfToken(session)))
+                .andExpect(status().isNoContent());
+    }
+
+    @Test
     void logout_withoutCsrfToken_returns403_andSessionStaysValid() throws Exception {
         MockHttpSession maya = auth.newLoggedInManager("Maya");
 

@@ -71,12 +71,12 @@ public class SecurityConfig {
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/auth/register",
-                                "/api/auth/login"
+                                "/api/auth/login",
+                                "/api/auth/logout"
                         ).permitAll()
 
                         .requestMatchers(
                                 "/api/auth/me",
-                                "/api/auth/logout",
                                 "/api/guides/**"
                         ).authenticated()
 
