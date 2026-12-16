@@ -1,81 +1,33 @@
-export async function getGuideSteps(guideId) {
-    const response = await fetch(`/api/guides/${guideId}/steps`)
+// stepsApi.js
+// Step requests. httpClient adds the CSRF token and turns errors into ApiError.
 
-    if (!response.ok) {
-        throw new Error('Failed to load guide steps')
-    }
+import { apiRequest } from './httpClient.js'
 
-    return response.json()
+export function getGuideSteps(guideId) {
+    return apiRequest(`/api/guides/${guideId}/steps`)
 }
 
-export async function createStep(guideId, title, description) {
-    const response = await fetch(`/api/guides/${guideId}/steps`, {
+export function createStep(guideId, title, description) {
+    return apiRequest(`/api/guides/${guideId}/steps`, {
         method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-            title: title,
-            description: description
-        })
+        body: { title, description },
     })
-
-    if (!response.ok) {
-        throw new Error('Failed to create step')
-    }
-
-    return response.json()
 }
 
-export async function updateStep(guideId, stepId, title, description) {
-    const response = await fetch(
-        `/api/guides/${guideId}/steps/${stepId}`,
-        {
-            method: 'PUT',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                title: title,
-                description: description
-            })
-        }
-    )
-
-    if (!response.ok) {
-        throw new Error('Failed to update step')
-    }
-
-    return response.json()
-}
-
-export async function reorderSteps(guideId, stepIds) {
-    const response = await fetch(`/api/guides/${guideId}/steps/order`, {
+export function updateStep(guideId, stepId, title, description) {
+    return apiRequest(`/api/guides/${guideId}/steps/${stepId}`, {
         method: 'PUT',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-            stepIds: stepIds
-        })
+        body: { title, description },
     })
+}
 
-    if (!response.ok) {
-        throw new Error('Failed to reorder steps')
-    }
-
-    return response.json()
+export function reorderSteps(guideId, stepIds) {
+    return apiRequest(`/api/guides/${guideId}/steps/order`, {
+        method: 'PUT',
+        body: { stepIds },
+    })
 }
 
 export async function deleteStep(guideId, stepId) {
-    const response = await fetch(
-        `/api/guides/${guideId}/steps/${stepId}`,
-        {
-            method: 'DELETE'
-        }
-    )
-
-    if (!response.ok) {
-        throw new Error('Failed to delete step')
-    }
+    await apiRequest(`/api/guides/${guideId}/steps/${stepId}`, { method: 'DELETE' })
 }

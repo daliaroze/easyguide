@@ -1,67 +1,30 @@
-export async function getMyGuides() {
-    const response = await fetch('/api/guides')
+// guidesApi.js
+// Guide requests. httpClient adds the CSRF token and turns errors into ApiError.
 
-    if (!response.ok) {
-        throw new Error('Failed to load guides')
-    }
+import { apiRequest } from './httpClient.js'
 
-    return response.json()
+export function getMyGuides() {
+    return apiRequest('/api/guides')
 }
 
-export async function createGuide(title, description) {
-    const response = await fetch('/api/guides', {
+export function createGuide(title, description) {
+    return apiRequest('/api/guides', {
         method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-            title: title,
-            description: description,
-        }),
+        body: { title, description },
     })
-
-    if (!response.ok) {
-        throw new Error('Failed to create guide')
-    }
-
-    return response.json()
 }
 
-export async function getGuide(guideId) {
-    const response = await fetch(`/api/guides/${guideId}`)
-
-    if (!response.ok) {
-        throw new Error('Failed to load guide')
-    }
-
-    return response.json()
+export function getGuide(guideId) {
+    return apiRequest(`/api/guides/${guideId}`)
 }
 
-export async function updateGuide(guideId, title, description) {
-    const response = await fetch(`/api/guides/${guideId}`, {
+export function updateGuide(guideId, title, description) {
+    return apiRequest(`/api/guides/${guideId}`, {
         method: 'PUT',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-            title: title,
-            description: description
-        })
+        body: { title, description },
     })
-
-    if (!response.ok) {
-        throw new Error('Failed to update guide')
-    }
-
-    return response.json()
 }
 
 export async function deleteGuide(guideId) {
-    const response = await fetch(`/api/guides/${guideId}`, {
-        method: 'DELETE'
-    })
-
-    if (!response.ok) {
-        throw new Error('Failed to delete guide')
-    }
+    await apiRequest(`/api/guides/${guideId}`, { method: 'DELETE' })
 }
